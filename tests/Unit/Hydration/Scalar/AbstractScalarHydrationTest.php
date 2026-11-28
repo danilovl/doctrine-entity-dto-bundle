@@ -108,7 +108,7 @@ class AbstractScalarHydrationTest extends TestCase
         $this->assertInstanceOf(ScalarDTOMock::class, $result[0]);
     }
 
-    public function testHintDtoClassHasPriorityOverStaticDtoClass(): void
+    public function testHintDtoClassOverridesStatic(): void
     {
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('DTO class is not in scalar DTOs.');
@@ -174,21 +174,6 @@ class AbstractScalarHydrationTest extends TestCase
         $expectedResult = [$expectedDTO];
 
         $this->assertEquals($expectedResult, $result);
-    }
-
-    private function createSucceedRow(): array
-    {
-        return [
-            'complete_0' => 0,
-            'notify_complete_1' => 0,
-            'deadline_2' => '2018-04-28',
-            'id_3' => 59,
-            'name_4' => 'Simple name',
-            'description_5' => 'Simple description',
-            'active_6' => 1,
-            'created_at_7' => '2018-04-07 19:09:17',
-            'updated_at_8' => '2019-03-06 20:12:48'
-        ];
     }
 
     public static function provideHydrateRowDataSucceedCases(): Generator
@@ -283,5 +268,20 @@ class AbstractScalarHydrationTest extends TestCase
             'updated_at_8' => '2019-03-06 20:12:48',
             'updated_at_9' => '2019-03-06 20:12:48'
         ], 'updatedAt'];
+    }
+
+    private function createSucceedRow(): array
+    {
+        return [
+            'complete_0' => 0,
+            'notify_complete_1' => 0,
+            'deadline_2' => '2018-04-28',
+            'id_3' => 59,
+            'name_4' => 'Simple name',
+            'description_5' => 'Simple description',
+            'active_6' => 1,
+            'created_at_7' => '2018-04-07 19:09:17',
+            'updated_at_8' => '2019-03-06 20:12:48'
+        ];
     }
 }

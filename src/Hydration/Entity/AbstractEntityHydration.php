@@ -145,7 +145,8 @@ class AbstractEntityHydration extends BaseAbstractHydration
             }
 
             $mapping = $this->metadataCache[$parentObjectClassName] ?? null;
-            if ($mapping === null && ($this->em->getMetadataFactory()->hasMetadataFor($parentObjectClassName) || !$this->em->getMetadataFactory()->isTransient($parentObjectClassName))) {
+            $needsMetadata = $mapping === null && ($this->em->getMetadataFactory()->hasMetadataFor($parentObjectClassName) || !$this->em->getMetadataFactory()->isTransient($parentObjectClassName));
+            if ($needsMetadata) {
                 $mapping = $this->getClassMetadata($parentObjectClassName);
             }
 
@@ -356,7 +357,8 @@ class AbstractEntityHydration extends BaseAbstractHydration
         }
 
         $mapping = $this->metadataCache[$entityClass] ?? null;
-        if ($mapping === null && ($this->em->getMetadataFactory()->hasMetadataFor($entityClass) || !$this->em->getMetadataFactory()->isTransient($entityClass))) {
+        $needsMetadata = $mapping === null && ($this->em->getMetadataFactory()->hasMetadataFor($entityClass) || !$this->em->getMetadataFactory()->isTransient($entityClass));
+        if ($needsMetadata) {
             $mapping = $this->getClassMetadata($entityClass);
         }
 

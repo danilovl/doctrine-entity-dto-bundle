@@ -57,7 +57,7 @@ class AbstractEntityHydrationTest extends TestCase
         new ConfigurationService(isEnableEntityRuntimeNameDTO: false);
     }
 
-    public function testCreateClassInstanceInitializesToManyCollectionsOnEntity(): void
+    public function testEntityToManyCollectionsInitialized(): void
     {
         $rsm = new ResultSetMapping;
         $hydrator = new AbstractEntityHydrationMock($this->entityManager, $rsm, $this->platform);
@@ -67,10 +67,11 @@ class AbstractEntityHydrationTest extends TestCase
 
         $this->assertInstanceOf(Shop::class, $shop);
         $this->assertInstanceOf(ArrayCollection::class, $shop->getCheques());
-        $this->assertTrue($shop->getCheques()->isEmpty());
+        $isEmpty = $shop->getCheques()->isEmpty();
+        $this->assertTrue($isEmpty);
     }
 
-    public function testCreateClassInstanceInitializesToManyCollectionsOnRuntimeDTO(): void
+    public function testDtoToManyCollectionsInitialized(): void
     {
         new ConfigurationService(isEnableEntityRuntimeNameDTO: true);
 
@@ -97,10 +98,11 @@ class AbstractEntityHydrationTest extends TestCase
         $this->assertInstanceOf(Shop::class, $shop);
         $this->assertSame('ShopRuntimeDTO', $shop::class);
         $this->assertInstanceOf(ArrayCollection::class, $shop->getCheques());
-        $this->assertTrue($shop->getCheques()->isEmpty());
+        $isEmpty = $shop->getCheques()->isEmpty();
+        $this->assertTrue($isEmpty);
     }
 
-    public function testCreateClassInstanceWithNonEntityClass(): void
+    public function testCreateInstanceOfNonEntityClass(): void
     {
         $rsm = new ResultSetMapping;
         $hydrator = new AbstractEntityHydrationMock($this->entityManager, $rsm, $this->platform);
@@ -149,11 +151,14 @@ class AbstractEntityHydrationTest extends TestCase
         $this->assertSame(1, $shop->getId());
         $this->assertSame('Supermarket', $shop->getName());
         $this->assertNotNull($shop->getCity());
-        $this->assertSame(10, $shop->getCity()->getId());
-        $this->assertSame('Moscow', $shop->getCity()->getName());
+        $id = $shop->getCity()->getId();
+        $this->assertSame(10, $id);
+        $name = $shop->getCity()->getName();
+        $this->assertSame('Moscow', $name);
 
         $this->assertInstanceOf(ArrayCollection::class, $shop->getCheques());
-        $this->assertTrue($shop->getCheques()->isEmpty());
+        $isEmpty = $shop->getCheques()->isEmpty();
+        $this->assertTrue($isEmpty);
     }
 
     public function testHydrateRowDataWithToManyJoin(): void
@@ -210,12 +215,14 @@ class AbstractEntityHydrationTest extends TestCase
         $this->assertSame(100, $cheques[0]->getId());
         $this->assertSame('CH-001', $cheques[0]->getNumber());
         $this->assertInstanceOf(ArrayCollection::class, $cheques[0]->getItems());
-        $this->assertTrue($cheques[0]->getItems()->isEmpty());
+        $isEmpty = $cheques[0]->getItems()->isEmpty();
+        $this->assertTrue($isEmpty);
 
         $this->assertSame(101, $cheques[1]->getId());
         $this->assertSame('CH-002', $cheques[1]->getNumber());
         $this->assertInstanceOf(ArrayCollection::class, $cheques[1]->getItems());
-        $this->assertTrue($cheques[1]->getItems()->isEmpty());
+        $isEmpty = $cheques[1]->getItems()->isEmpty();
+        $this->assertTrue($isEmpty);
     }
 
     public function testHydrateRowDataWithNestedToManyJoin(): void
@@ -276,7 +283,7 @@ class AbstractEntityHydrationTest extends TestCase
         $this->assertSame('Milk', $item->getTitle());
     }
 
-    public function testSharedChildIsAddedToCollectionOfEveryParent(): void
+    public function testSharedChildAddedToEveryParent(): void
     {
         $rsm = $this->createShopChequeItemResultSetMapping();
         $hydrator = $this->createShopChequeItemHydrator($rsm);
@@ -305,7 +312,7 @@ class AbstractEntityHydrationTest extends TestCase
         }
     }
 
-    public function testNestedChildrenOfAlreadySeenChildAreHydrated(): void
+    public function testSeenChildNestedChildrenHydrated(): void
     {
         $rsm = $this->createShopChequeItemResultSetMapping();
         $hydrator = $this->createShopChequeItemHydrator($rsm);
@@ -327,10 +334,11 @@ class AbstractEntityHydrationTest extends TestCase
         /** @var Cheque $cheque */
         $cheque = $shop->getCheques()->first();
         $this->assertCount(2, $cheque->getItems());
-        $this->assertSame(['Milk', 'Bread'], $cheque->getItems()->map(static fn (ChequeItem $item): string => $item->getTitle())->getValues());
+        $values = $cheque->getItems()->map(static fn (ChequeItem $item): string => $item->getTitle())->getValues();
+        $this->assertSame(['Milk', 'Bread'], $values);
     }
 
-    public function testToIterableAddsSharedChildToEveryParent(): void
+    public function testIterableAddsSharedChildToParents(): void
     {
         $rsm = $this->createShopChequeItemResultSetMapping();
         $hydrator = $this->createShopChequeItemHydrator($rsm);
@@ -341,13 +349,16 @@ class AbstractEntityHydrationTest extends TestCase
             [2, 'Shop 2', 100, 'CH-100', null, null],
             [3, 'Shop 3', 100, 'CH-100', null, null],
         ];
+        $arrayResult = new ArrayResult($columns, $rows);
 
-        $statement = new Result(new ArrayResult($columns, $rows), $this->entityManager->getConnection());
+        $statement = new Result($arrayResult, $this->entityManager->getConnection());
 
         $chequeCounts = [];
+        $shops = $hydrator->toIterable($statement, $rsm);
         /** @var Shop $shop */
-        foreach ($hydrator->toIterable($statement, $rsm) as $shop) {
-            $chequeCounts[$shop->getId()] = $shop->getCheques()->count();
+        foreach ($shops as $shop) {
+            $id = $shop->getId();
+            $chequeCounts[$id] = $shop->getCheques()->count();
         }
 
         $this->assertSame([1 => 1, 2 => 1, 3 => 1], $chequeCounts);
