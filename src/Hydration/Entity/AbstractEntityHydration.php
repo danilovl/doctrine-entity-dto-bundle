@@ -343,6 +343,7 @@ class AbstractEntityHydration extends BaseAbstractHydration
     protected function initCollections(object $instance, string $class): void
     {
         $entityClass = $class;
+
         if (str_contains($class, $this->getRuntimeClassSuffix())) {
             $parentClass = get_parent_class($class);
             if ($parentClass === false) {

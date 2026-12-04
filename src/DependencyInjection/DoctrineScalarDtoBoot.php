@@ -23,6 +23,7 @@ class DoctrineScalarDtoBoot
         }
 
         $scalarDTO = [];
+
         if ($configurationService->isAsScalarDTO) {
             $scalarDTO = $this->getIsAsScalarDTO($container);
         }

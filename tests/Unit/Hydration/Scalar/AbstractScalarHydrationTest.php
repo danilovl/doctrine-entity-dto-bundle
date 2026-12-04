@@ -114,9 +114,8 @@ class AbstractScalarHydrationTest extends TestCase
         $this->expectExceptionMessage('DTO class is not in scalar DTOs.');
 
         $this->abstractScalarHydrationMock::$dtoClass = ScalarDTOMock::class;
-        $this->abstractScalarHydrationMock->publicPrepare([
-            AbstractScalarHydrationMock::HINT_DTO_CLASS => stdClass::class
-        ]);
+        $hints = [AbstractScalarHydrationMock::HINT_DTO_CLASS => stdClass::class];
+        $this->abstractScalarHydrationMock->publicPrepare($hints);
 
         $result = [];
         $this->abstractScalarHydrationMock->publicHydrateRowData($this->createSucceedRow(), $result);

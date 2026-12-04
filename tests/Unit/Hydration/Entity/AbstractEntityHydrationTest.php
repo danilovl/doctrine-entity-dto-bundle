@@ -41,10 +41,11 @@ class AbstractEntityHydrationTest extends TestCase
         );
         $config->enableNativeLazyObjects(true);
 
-        $connection = DriverManager::getConnection([
+        $connectionParams = [
             'driver' => 'pdo_sqlite',
             'memory' => true,
-        ], $config);
+        ];
+        $connection = DriverManager::getConnection($connectionParams, $config);
 
         $this->entityManager = new EntityManager($connection, $config);
         $this->platform = $this->entityManager->getConnection()->getDatabasePlatform();
@@ -289,8 +290,22 @@ class AbstractEntityHydrationTest extends TestCase
         $hydrator = $this->createShopChequeItemHydrator($rsm);
 
         $rows = [
-            ['s_id' => 1, 's_name' => 'Shop 1', 'ch_id' => 100, 'ch_number' => 'CH-100', 'ci_id' => null, 'ci_title' => null],
-            ['s_id' => 2, 's_name' => 'Shop 2', 'ch_id' => 100, 'ch_number' => 'CH-100', 'ci_id' => null, 'ci_title' => null],
+            [
+                's_id' => 1,
+                's_name' => 'Shop 1',
+                'ch_id' => 100,
+                'ch_number' => 'CH-100',
+                'ci_id' => null,
+                'ci_title' => null
+            ],
+            [
+                's_id' => 2,
+                's_name' => 'Shop 2',
+                'ch_id' => 100,
+                'ch_number' => 'CH-100',
+                'ci_id' => null,
+                'ci_title' => null
+            ],
         ];
 
         $result = [];
@@ -318,8 +333,22 @@ class AbstractEntityHydrationTest extends TestCase
         $hydrator = $this->createShopChequeItemHydrator($rsm);
 
         $rows = [
-            ['s_id' => 1, 's_name' => 'Shop 1', 'ch_id' => 100, 'ch_number' => 'CH-100', 'ci_id' => 1_000, 'ci_title' => 'Milk'],
-            ['s_id' => 1, 's_name' => 'Shop 1', 'ch_id' => 100, 'ch_number' => 'CH-100', 'ci_id' => 1_001, 'ci_title' => 'Bread'],
+            [
+                's_id' => 1,
+                's_name' => 'Shop 1',
+                'ch_id' => 100,
+                'ch_number' => 'CH-100',
+                'ci_id' => 1_000,
+                'ci_title' => 'Milk'
+            ],
+            [
+                's_id' => 1,
+                's_name' => 'Shop 1',
+                'ch_id' => 100,
+                'ch_number' => 'CH-100',
+                'ci_id' => 1_001,
+                'ci_title' => 'Bread'
+            ],
         ];
 
         $result = [];
