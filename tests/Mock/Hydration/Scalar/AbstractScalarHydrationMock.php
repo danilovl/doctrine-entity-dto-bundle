@@ -22,9 +22,11 @@ class AbstractScalarHydrationMock extends AbstractScalarHydration
         $this->platform = $platform;
     }
 
-    public function publicHydrateRowData(array $row, array &$result): void
+    public function publicHydrateRow(array $row, array &$result): void
     {
-        $this->hydrateRowData($row, $result);
+        $this->hydrationResult = $result;
+        $this->hydrateRow($row);
+        $result = $this->takeResult();
     }
 
     public function publicPrepare(array $hints = []): void

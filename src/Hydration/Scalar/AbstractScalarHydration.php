@@ -52,11 +52,8 @@ class AbstractScalarHydration extends BaseAbstractHydration
 
     protected function hydrateAllData(): array
     {
-        $result = [];
-
-        while ($row = $this->statement()->fetchAssociative()) {
-            $this->hydrateRowData($row, $result);
-        }
+        $this->hydrateAllRows();
+        $result = $this->takeResult();
 
         return array_values($result);
     }
@@ -72,7 +69,7 @@ class AbstractScalarHydration extends BaseAbstractHydration
         return $dtoClass;
     }
 
-    protected function hydrateRowData(array $row, array &$result): void
+    protected function hydrateRow(array $row): void
     {
         $dtoClass = $this->getDtoClass();
 
@@ -105,7 +102,7 @@ class AbstractScalarHydration extends BaseAbstractHydration
             }
         }
 
-        $result[] = $dto;
+        $this->hydrationResult[] = $dto;
     }
 
     protected function prepareRowData(array $row): array

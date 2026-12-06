@@ -41,11 +41,8 @@ class AbstractEntityHydration extends BaseAbstractHydration
 
     protected function hydrateAllData(): array
     {
-        $result = [];
-
-        while ($row = $this->statement()->fetchAssociative()) {
-            $this->hydrateRowData($row, $result);
-        }
+        $this->hydrateAllRows();
+        $result = $this->takeResult();
 
         return array_values($result);
     }
@@ -57,7 +54,7 @@ class AbstractEntityHydration extends BaseAbstractHydration
         $this->collectionMapping = new WeakMap;
     }
 
-    protected function hydrateRowData(array $row, array &$result): void
+    protected function hydrateRow(array $row): void
     {
         /** @var ResultSetMapping $resultSetMapping */
         $resultSetMapping = $this->rsm;
@@ -85,11 +82,11 @@ class AbstractEntityHydration extends BaseAbstractHydration
 
         $resultKey = $this->dtoClass . ':' . $primaryId;
         /** @var object|null $dto */
-        $dto = $result[$resultKey] ?? null;
+        $dto = $this->hydrationResult[$resultKey] ?? null;
 
         if ($dto === null) {
             $dto = $this->createClassInstance($this->dtoClass);
-            $result[$resultKey] = $dto;
+            $this->hydrationResult[$resultKey] = $dto;
         }
 
         foreach ($entityTreeMap as $fieldName => $children) {
@@ -109,7 +106,7 @@ class AbstractEntityHydration extends BaseAbstractHydration
             $this->createChildDTO($children, $entityMappingsKeyData, $row, $dto);
         }
 
-        $result[$resultKey] = $dto;
+        $this->hydrationResult[$resultKey] = $dto;
     }
 
     protected function buildParentChildrenTree(array $parentAliasMap, string $root): array

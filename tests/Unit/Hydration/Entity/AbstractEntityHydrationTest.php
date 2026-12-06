@@ -93,7 +93,7 @@ class AbstractEntityHydrationTest extends TestCase
         ];
 
         $result = [];
-        $hydrator->publicHydrateRowData($row, $result);
+        $hydrator->publicHydrateRow($row, $result);
 
         $shop = reset($result);
         $this->assertInstanceOf(Shop::class, $shop);
@@ -142,7 +142,7 @@ class AbstractEntityHydrationTest extends TestCase
         ];
 
         $result = [];
-        $hydrator->publicHydrateRowData($row, $result);
+        $hydrator->publicHydrateRow($row, $result);
 
         $this->assertCount(1, $result);
 
@@ -200,7 +200,7 @@ class AbstractEntityHydrationTest extends TestCase
 
         $result = [];
         foreach ($rows as $row) {
-            $hydrator->publicHydrateRowData($row, $result);
+            $hydrator->publicHydrateRow($row, $result);
         }
 
         $this->assertCount(1, $result);
@@ -263,7 +263,7 @@ class AbstractEntityHydrationTest extends TestCase
         ];
 
         $result = [];
-        $hydrator->publicHydrateRowData($row, $result);
+        $hydrator->publicHydrateRow($row, $result);
 
         $this->assertCount(1, $result);
 
@@ -310,7 +310,7 @@ class AbstractEntityHydrationTest extends TestCase
 
         $result = [];
         foreach ($rows as $row) {
-            $hydrator->publicHydrateRowData($row, $result);
+            $hydrator->publicHydrateRow($row, $result);
         }
 
         $this->assertCount(2, $result);
@@ -353,7 +353,7 @@ class AbstractEntityHydrationTest extends TestCase
 
         $result = [];
         foreach ($rows as $row) {
-            $hydrator->publicHydrateRowData($row, $result);
+            $hydrator->publicHydrateRow($row, $result);
         }
 
         /** @var Shop $shop */

@@ -23,7 +23,7 @@
         "php": "^8.5",
         "symfony/framework-bundle": "^8.0",
         "doctrine/doctrine-bundle": "^3.0",
-        "doctrine/orm": "^3.3",
+        "doctrine/orm": "^3.8",
         "symfony/finder": "^8.0",
         "symfony/property-access": "^8.0"
     },

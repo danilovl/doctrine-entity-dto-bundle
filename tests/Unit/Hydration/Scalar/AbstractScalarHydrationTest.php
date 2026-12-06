@@ -81,7 +81,7 @@ class AbstractScalarHydrationTest extends TestCase
         $this->expectExceptionMessage('DTO class is not set.');
 
         $result = [];
-        $this->abstractScalarHydrationMock->publicHydrateRowData([], $result);
+        $this->abstractScalarHydrationMock->publicHydrateRow([], $result);
     }
 
     public function testIsNotInScalarDTOs(): void
@@ -92,7 +92,7 @@ class AbstractScalarHydrationTest extends TestCase
         $this->abstractScalarHydrationMock::$dtoClass = stdClass::class;
 
         $result = [];
-        $this->abstractScalarHydrationMock->publicHydrateRowData([], $result);
+        $this->abstractScalarHydrationMock->publicHydrateRow([], $result);
     }
 
     public function testPrepareConsumesStaticDtoClass(): void
@@ -103,7 +103,7 @@ class AbstractScalarHydrationTest extends TestCase
         $this->assertNull($this->abstractScalarHydrationMock::$dtoClass);
 
         $result = [];
-        $this->abstractScalarHydrationMock->publicHydrateRowData($this->createSucceedRow(), $result);
+        $this->abstractScalarHydrationMock->publicHydrateRow($this->createSucceedRow(), $result);
 
         $this->assertInstanceOf(ScalarDTOMock::class, $result[0]);
     }
@@ -118,7 +118,7 @@ class AbstractScalarHydrationTest extends TestCase
         $this->abstractScalarHydrationMock->publicPrepare($hints);
 
         $result = [];
-        $this->abstractScalarHydrationMock->publicHydrateRowData($this->createSucceedRow(), $result);
+        $this->abstractScalarHydrationMock->publicHydrateRow($this->createSucceedRow(), $result);
     }
 
     public function testDtoClassIsNotSetAfterPrepare(): void
@@ -130,7 +130,7 @@ class AbstractScalarHydrationTest extends TestCase
         $this->abstractScalarHydrationMock->publicPrepare();
 
         $result = [];
-        $this->abstractScalarHydrationMock->publicHydrateRowData([], $result);
+        $this->abstractScalarHydrationMock->publicHydrateRow([], $result);
     }
 
     #[DataProvider('provideExceptionAlreadyExistsFieldCases')]
@@ -144,7 +144,7 @@ class AbstractScalarHydrationTest extends TestCase
         $this->abstractScalarHydrationMock::$dtoClass = ScalarDTOMock::class;
 
         $result = [];
-        $this->abstractScalarHydrationMock->publicHydrateRowData($row, $result);
+        $this->abstractScalarHydrationMock->publicHydrateRow($row, $result);
     }
 
     #[DataProvider('provideHydrateRowDataSucceedCases')]
@@ -153,7 +153,7 @@ class AbstractScalarHydrationTest extends TestCase
         $result = [];
 
         $this->abstractScalarHydrationMock::$dtoClass = ScalarDTOMock::class;
-        $this->abstractScalarHydrationMock->publicHydrateRowData($row, $result);
+        $this->abstractScalarHydrationMock->publicHydrateRow($row, $result);
 
         $expectedResult = [$expectedDTO];
 
@@ -168,7 +168,7 @@ class AbstractScalarHydrationTest extends TestCase
         $result = [];
 
         $this->abstractScalarHydrationMock::$dtoClass = ScalarDTOMock::class;
-        $this->abstractScalarHydrationMock->publicHydrateRowData($row, $result);
+        $this->abstractScalarHydrationMock->publicHydrateRow($row, $result);
 
         $expectedResult = [$expectedDTO];
 
